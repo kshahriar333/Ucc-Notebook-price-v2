@@ -2,19 +2,19 @@
   "A71579G": {
     "Ryans": {
       "alerted": true,
-      "fails": 7,
+      "fails": 8,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 7,
+      "fails": 8,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
     "Techland": {
       "alerted": true,
-      "fails": 7,
+      "fails": 8,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
@@ -36,7 +36,7 @@
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 7,
+      "fails": 8,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
@@ -65,7 +65,7 @@
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 7,
+      "fails": 8,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
@@ -94,15 +94,15 @@
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 7,
+      "fails": 8,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
     "Techland": {
       "alerted": false,
       "fails": 0,
-      "last_change": "2026-11-27",
-      "price": 79500,
+      "last_change": "2026-11-28",
+      "price": 77000,
       "sku_status": "VERIFIED",
       "status": "OK"
     },
@@ -124,13 +124,13 @@
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 7,
+      "fails": 8,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
     "Techland": {
       "alerted": true,
-      "fails": 7,
+      "fails": 8,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
@@ -152,15 +152,15 @@
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 7,
+      "fails": 8,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
     "Techland": {
       "alerted": false,
       "fails": 0,
-      "last_change": "2026-11-27",
-      "price": 79500,
+      "last_change": "2026-11-28",
+      "price": 77000,
       "sku_status": "VERIFIED",
       "status": "OK"
     },
@@ -182,7 +182,7 @@
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 7,
+      "fails": 8,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
@@ -211,7 +211,7 @@
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 7,
+      "fails": 8,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
@@ -233,14 +233,14 @@
   "UN35MSI02B": {
     "Ryans": {
       "alerted": false,
-      "fails": 1,
+      "fails": 0,
       "price": 77500,
-      "sku_status": "UNVERIFIED",
-      "status": "NO_MATCH"
+      "sku_status": "VERIFIED",
+      "status": "OK"
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 6,
+      "fails": 7,
       "price": 77500,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
@@ -270,7 +270,7 @@
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 7,
+      "fails": 8,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
