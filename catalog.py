@@ -76,7 +76,7 @@ def is_product_path(url, host):
     return True
 
 
-def listing_links(html, listing_url, host):
+def listing_links(html, listing_url, host, require_acer=False):
     soup = BeautifulSoup(html, "html.parser")
     cards = []
     for selector in CARD_SELECTORS:
@@ -97,7 +97,10 @@ def listing_links(html, listing_url, host):
         if not href:
             continue
         url = urljoin(listing_url, href).split("#", 1)[0]
+        anchor_text = clean(anchor.get_text(" ", strip=True)).lower()
         if is_product_path(url, host):
+            if require_acer and "acer" not in url.lower() and "acer" not in anchor_text:
+                continue
             links.add(url)
     return links
 
@@ -108,7 +111,7 @@ def discover_listing_products(session, category_url, site):
     for page in range(1, MAX_CATEGORY_PAGES + 1):
         url = page_url(category_url, page)
         html = get(session, url)
-        batch = listing_links(html, url, host)
+        batch = listing_links(html, url, host, require_acer=(site != "UCC"))
         new_links = batch - found
         found.update(batch)
         print(f"{site} category page {page}: {len(batch)} links, {len(new_links)} new")
@@ -235,10 +238,19 @@ def build_catalog():
         # by the user. No generic laptop searches and no non-Acer category scans.
         competitor_index = {}
         for site, category in COMPETITOR_CATEGORIES.items():
-            links = discover_listing_products(session, category, site)
-            print(f"{site} Acer listing product links:", len(links))
-            competitor_index[site] = product_records(session, links, site)
-            print(f"{site} Acer product details inspected:", len(competitor_index[site]))
+            try:
+                links = discover_listing_products(session, category, site)
+                print(f"{site} Acer listing product links:", len(links))
+                competitor_index[site] = product_records(session, links, site)
+                print(f"{site} Acer product details inspected:", len(competitor_index[site]))
+            except requests.HTTPError as exc:
+                # Some retailers block automated category requests (e.g. HTTP 403).
+                # Respect the block, continue other retailers, and never guess prices.
+                print(f"{site} Acer category unavailable: {exc}. Skipping this retailer for this run.")
+                competitor_index[site] = []
+            except requests.RequestException as exc:
+                print(f"{site} Acer category request failed: {exc}. Skipping this retailer for this run.")
+                competitor_index[site] = []
 
         for number, product in enumerate(products, 1):
             print(f"[{number}/{len(products)}] {product['name']} | SKU {product.get('sku') or 'not listed'}")
