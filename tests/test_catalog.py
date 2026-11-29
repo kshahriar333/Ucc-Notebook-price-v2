@@ -42,7 +42,7 @@ class AcerCatalogueTests(unittest.TestCase):
         <div class="product-thumb">
           <a href="/acer-aspire-5-a515">Acer Aspire 5</a>
           <a href="/hp-15s-laptop">HP 15s</a>
-          <a href="/product-123">Generic title without Acer</a>
+          <a href="/product-123">Generic product without brand</a>
         </div>
         """
         links = catalog.listing_links(
