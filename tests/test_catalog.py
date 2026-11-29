@@ -37,6 +37,20 @@ class AcerCatalogueTests(unittest.TestCase):
         links = catalog.listing_links(html, "https://www.ryans.com/category/all-laptop-acer", "ryans.com")
         self.assertEqual(links, {"https://www.ryans.com/acer-aspire-15"})
 
+    def test_competitor_category_filters_non_acer_product_urls(self):
+        html = """
+        <div class="product-thumb">
+          <a href="/acer-aspire-5-a515">Acer Aspire 5</a>
+          <a href="/hp-15s-laptop">HP 15s</a>
+          <a href="/product-123">Generic title without Acer</a>
+        </div>
+        """
+        links = catalog.listing_links(
+            html, "https://www.startech.com.bd/acer-laptop",
+            "startech.com.bd", require_acer=True
+        )
+        self.assertEqual(links, {"https://www.startech.com.bd/acer-aspire-5-a515"})
+
     def test_page_url_preserves_category_query(self):
         url = catalog.page_url("https://example.com/category?sort=price", 2)
         self.assertIn("sort=price", url)
