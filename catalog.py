@@ -237,6 +237,7 @@ def build_catalog():
         # Build each competitor index only from the Acer category URL supplied
         # by the user. No generic laptop searches and no non-Acer category scans.
         competitor_index = {}
+        site_errors = {}
         for site, category in COMPETITOR_CATEGORIES.items():
             try:
                 links = discover_listing_products(session, category, site)
@@ -248,9 +249,11 @@ def build_catalog():
                 # Respect the block, continue other retailers, and never guess prices.
                 print(f"{site} Acer category unavailable: {exc}. Skipping this retailer for this run.")
                 competitor_index[site] = []
+                site_errors[site] = f"Category unavailable: HTTP {getattr(exc.response, 'status_code', 'request error')}"
             except requests.RequestException as exc:
                 print(f"{site} Acer category request failed: {exc}. Skipping this retailer for this run.")
                 competitor_index[site] = []
+                site_errors[site] = f"Category request failed: {str(exc)[:120]}"
 
         for number, product in enumerate(products, 1):
             print(f"[{number}/{len(products)}] {product['name']} | SKU {product.get('sku') or 'not listed'}")
@@ -258,6 +261,8 @@ def build_catalog():
                 url, method = find_verified_match(session, site, product, competitor_index)
                 product["urls"][site] = url
                 product["match_methods"][site] = method
+                if site in site_errors:
+                    product.setdefault("site_errors", {})[site] = site_errors[site]
                 print(f"  {site}: {method}")
     with open("products.json", "w", encoding="utf-8") as file:
         json.dump(products, file, ensure_ascii=False, indent=2)
