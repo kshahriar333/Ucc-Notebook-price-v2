@@ -277,9 +277,12 @@ def run(products, state, fetch_session, now, force_report=False, sleep=1.5):
         for site in SITE_ORDER:
             page_url = urls.get(site)
             if not page_url:
-                results[site] = {"site": site, "url": "", "status": "NO_MATCH",
+                site_error = p.get("site_errors", {}).get(site)
+                results[site] = {"site": site, "url": "",
+                                 "status": "BLOCKED" if site_error else "NO_MATCH",
                                  "price": None, "sku_found": None,
-                                 "sku_status": "UNVERIFIED", "error": "SKU search found no verified product page"}
+                                 "sku_status": "UNVERIFIED",
+                                 "error": site_error or "No exact SKU or verified specification match found"}
                 continue
             res = check_site(site, page_url, expected, fetch_session,
                              p.get("identity"), p.get("match_methods", {}).get(site))
