@@ -16,18 +16,15 @@
     },
     "urls": {
       "UCC": "https://www.ucc.com.bd/Acer-Aspire-15-AS15-42-R7-Ryzen-7-7730U-8GB-DDR4-3200MHz-512GB-NVMe-SSD-15.6-Inch-FHD-IPS-Backlit-Pure-Silver-Laptop",
-      "Ryans": "",
+      "Ryans": "https://www.ryans.com/acer-aspire-15-as15-42-amd-ryzen-7-7730u-15.6-inch-fhd-laptop",
       "Star Tech": "",
       "Techland": "https://www.techlandbd.com/acer-aspire-15-as15-42-r7-8gb-ram-laptop"
     },
     "match_methods": {
       "UCC": "UCC_SOURCE",
-      "Ryans": "NO_MATCH",
+      "Ryans": "EXACT_SKU",
       "Star Tech": "NO_MATCH",
       "Techland": "EXACT_SKU"
-    },
-    "site_errors": {
-      "Ryans": "Category unavailable: HTTP 403"
     }
   },
   {
@@ -47,18 +44,15 @@
     },
     "urls": {
       "UCC": "https://www.ucc.com.bd/acer",
-      "Ryans": "",
+      "Ryans": "https://www.ryans.com/acer-aspire-3-a325-53-i5-intel-core-i5-1334u-pure-silver-laptop",
       "Star Tech": "",
       "Techland": ""
     },
     "match_methods": {
       "UCC": "UCC_SOURCE",
-      "Ryans": "NO_MATCH",
+      "Ryans": "EXACT_SKU",
       "Star Tech": "NO_MATCH",
       "Techland": "NO_MATCH"
-    },
-    "site_errors": {
-      "Ryans": "Category unavailable: HTTP 403"
     }
   },
   {
@@ -78,18 +72,15 @@
     },
     "urls": {
       "UCC": "https://www.ucc.com.bd/acer-aspire-15-as15-42-r3-UN-35MSI-00U-ryzen-3-7330u-8gb-ddr4-3200mhz-512gb-nvme-ssd-15-inch-fhd-ips-55whr-pure-silver-laptop",
-      "Ryans": "",
+      "Ryans": "https://www.ryans.com/acer-aspire-15-as15-42-amd-ryzen-3-7330u-15.6-inch-fhd-laptop",
       "Star Tech": "",
       "Techland": "https://www.techlandbd.com/acer-aspire-15-as15-42-ryzen-3-7330u-laptop"
     },
     "match_methods": {
       "UCC": "UCC_SOURCE",
-      "Ryans": "NO_MATCH",
+      "Ryans": "EXACT_SKU",
       "Star Tech": "NO_MATCH",
       "Techland": "EXACT_SKU"
-    },
-    "site_errors": {
-      "Ryans": "Category unavailable: HTTP 403"
     }
   },
   {
@@ -109,18 +100,15 @@
     },
     "urls": {
       "UCC": "https://www.ucc.com.bd/acer-aspire-15-as15-42-r5-ryzen-5-7430u-16gb-82-ddr4-3200mhz-512gb-nvme-ssd-156-inch-fhd-ips-backlit-55whr-pure-silver",
-      "Ryans": "",
+      "Ryans": "https://www.ryans.com/acer-aspire-15-as15-42-amd-ryzen-5-7430u-15.6-inch-fhd-laptop",
       "Star Tech": "",
       "Techland": "https://www.techlandbd.com/acer-aspire-15-as15-42-ryzen-5-7430u-156-inch-fhd-ips-laptop"
     },
     "match_methods": {
       "UCC": "UCC_SOURCE",
-      "Ryans": "NO_MATCH",
+      "Ryans": "EXACT_SKU",
       "Star Tech": "NO_MATCH",
       "Techland": "EXACT_SKU"
-    },
-    "site_errors": {
-      "Ryans": "Category unavailable: HTTP 403"
     }
   },
   {
@@ -140,18 +128,15 @@
     },
     "urls": {
       "UCC": "https://www.ucc.com.bd/acer-aspire-3-a324-53-core-3-100u-un34rsi01x-laptop",
-      "Ryans": "",
+      "Ryans": "https://www.ryans.com/acer-aspire-3-a324-53-c3-intel-core-3-100u-laptop",
       "Star Tech": "",
       "Techland": "https://www.techlandbd.com/acer-aspire-3-a324-53-intel-core-3-100u-8gb-ram-256gb-ssd-laptop"
     },
     "match_methods": {
       "UCC": "UCC_SOURCE",
-      "Ryans": "NO_MATCH",
+      "Ryans": "EXACT_SKU",
       "Star Tech": "NO_MATCH",
       "Techland": "EXACT_SKU"
-    },
-    "site_errors": {
-      "Ryans": "Category unavailable: HTTP 403"
     }
   },
   {
@@ -171,18 +156,15 @@
     },
     "urls": {
       "UCC": "https://www.ucc.com.bd/acer-aspire-3-a325-42-ryzen-3-5300u-un37gsi007-laptop",
-      "Ryans": "",
+      "Ryans": "https://www.ryans.com/acer-aspire-3-a325-42-v2-amd-ryzen-3-5300u-laptop",
       "Star Tech": "",
       "Techland": "https://www.techlandbd.com/acer-aspire-3-a325-42-amd-ryzen-3-5300u-laptop"
     },
     "match_methods": {
       "UCC": "UCC_SOURCE",
-      "Ryans": "NO_MATCH",
+      "Ryans": "EXACT_SKU",
       "Star Tech": "NO_MATCH",
       "Techland": "EXACT_SKU"
-    },
-    "site_errors": {
-      "Ryans": "Category unavailable: HTTP 403"
     }
   },
   {
@@ -202,18 +184,15 @@
     },
     "urls": {
       "UCC": "https://www.ucc.com.bd/acer-aspire-3-a325-53-i3-1305u-un34ysi025-laptop",
-      "Ryans": "",
+      "Ryans": "https://www.ryans.com/acer-aspire-3-a325-53-i3-intel-core-i3-1305u-laptop",
       "Star Tech": "",
       "Techland": "https://www.techlandbd.com/acer-aspire-3-a325-53-i3-intel-13th-gen-core-i3-1305u-laptop"
     },
     "match_methods": {
       "UCC": "UCC_SOURCE",
-      "Ryans": "NO_MATCH",
+      "Ryans": "EXACT_SKU",
       "Star Tech": "NO_MATCH",
       "Techland": "EXACT_SKU"
-    },
-    "site_errors": {
-      "Ryans": "Category unavailable: HTTP 403"
     }
   },
   {
@@ -242,9 +221,6 @@
       "Ryans": "NO_MATCH",
       "Star Tech": "NO_MATCH",
       "Techland": "NO_MATCH"
-    },
-    "site_errors": {
-      "Ryans": "Category unavailable: HTTP 403"
     }
   },
   {
@@ -264,18 +240,15 @@
     },
     "urls": {
       "UCC": "https://www.ucc.com.bd/acer-travellite-tl14-52m-intel-13th-gen-core-i5-1335u-intel-iris-xe-graphics-business-laptop",
-      "Ryans": "",
+      "Ryans": "https://www.ryans.com/acer-travellite-tl14-52m-i5-13th-gen-intel-core-i5-1335u-laptop",
       "Star Tech": "",
       "Techland": "https://www.techlandbd.com/acer-travellite-tl14-52m-core-i5-13th-gen-14-fhd-laptop"
     },
     "match_methods": {
       "UCC": "UCC_SOURCE",
-      "Ryans": "NO_MATCH",
+      "Ryans": "EXACT_SKU",
       "Star Tech": "NO_MATCH",
       "Techland": "EXACT_SKU"
-    },
-    "site_errors": {
-      "Ryans": "Category unavailable: HTTP 403"
     }
   },
   {
@@ -295,18 +268,15 @@
     },
     "urls": {
       "UCC": "https://www.ucc.com.bd/index.php?route=product/product&product_id=5182",
-      "Ryans": "",
+      "Ryans": "https://www.ryans.com/acer-predator-helios-neo-16s-ai-phn16s-71-73wm-series-2-intel-core-ultra-7-255hx-gaming-laptop",
       "Star Tech": "",
       "Techland": "https://www.techlandbd.com/acer-predator-helios-neo-16s-ai-16gb-1tb-gaming-laptop"
     },
     "match_methods": {
       "UCC": "UCC_SOURCE",
-      "Ryans": "NO_MATCH",
+      "Ryans": "EXACT_SKU",
       "Star Tech": "NO_MATCH",
       "Techland": "EXACT_SKU"
-    },
-    "site_errors": {
-      "Ryans": "Category unavailable: HTTP 403"
     }
   }
 ]
