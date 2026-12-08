@@ -2,19 +2,19 @@
   "A71579G": {
     "Ryans": {
       "alerted": true,
-      "fails": 22,
+      "fails": 23,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 22,
+      "fails": 23,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
     "Techland": {
       "alerted": true,
-      "fails": 22,
+      "fails": 23,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
@@ -36,7 +36,7 @@
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 22,
+      "fails": 23,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
@@ -65,7 +65,7 @@
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 22,
+      "fails": 23,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
@@ -94,7 +94,7 @@
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 22,
+      "fails": 23,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
@@ -125,13 +125,13 @@
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 22,
+      "fails": 23,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
     "Techland": {
       "alerted": true,
-      "fails": 22,
+      "fails": 23,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
@@ -153,7 +153,7 @@
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 22,
+      "fails": 23,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
@@ -183,7 +183,7 @@
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 22,
+      "fails": 23,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
@@ -213,7 +213,7 @@
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 22,
+      "fails": 23,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
@@ -242,7 +242,7 @@
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 21,
+      "fails": 22,
       "price": 77500,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
@@ -250,8 +250,8 @@
     "Techland": {
       "alerted": false,
       "fails": 0,
-      "last_change": "2026-12-08",
-      "price": 77500,
+      "last_change": "2026-12-09",
+      "price": 75990,
       "sku_status": "VERIFIED",
       "status": "OK"
     },
@@ -266,14 +266,14 @@
   "UN37GSI007": {
     "Ryans": {
       "alerted": false,
-      "fails": 1,
+      "fails": 0,
       "price": 59000,
-      "sku_status": "UNVERIFIED",
-      "status": "SKU_UNVERIFIED"
+      "sku_status": "VERIFIED",
+      "status": "OK"
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 22,
+      "fails": 23,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
