@@ -100,7 +100,7 @@ def fetch(url, session):
 
 
 # ------------------------------------------------------------------ parsing
-AMT_RE = re.compile(r"(?:৳|Tk\.?|BDT)\s*(\d[\d,]*)|(\d[\d,]*)\s*(?:৳|Tk\b|BDT)", re.I)
+AMT_RE = re.compile(r"(?:৳|Tk\s*|BDT)\s*(\d[\d,]+)|(\d[\d,]+)\s*(?:৳|Tk\b|BDT)", re.I)
 SKU_RE = re.compile(
     r"\b(?:SKU|MPN|Part\s*(?:No\.?|Number|#))\s*[:#\-]?\s*"
     r"([A-Za-z0-9](?=[A-Za-z0-9.\-/_]*\d)[A-Za-z0-9.\-/_]{3,})", re.I)
