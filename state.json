@@ -2,21 +2,21 @@
   "A71579G": {
     "Ryans": {
       "alerted": true,
-      "fails": 35,
+      "fails": 36,
       "sku_status": "UNVERIFIED",
       "status": "BLOCKED"
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 35,
+      "fails": 36,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
     "Techland": {
       "alerted": true,
-      "fails": 35,
+      "fails": 36,
       "sku_status": "UNVERIFIED",
-      "status": "BLOCKED"
+      "status": "NO_MATCH"
     },
     "UCC": {
       "alerted": false,
@@ -29,23 +29,23 @@
   "NHQX9SI001": {
     "Ryans": {
       "alerted": true,
-      "fails": 6,
+      "fails": 7,
       "price": 279900,
       "sku_status": "UNVERIFIED",
       "status": "BLOCKED"
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 35,
+      "fails": 36,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
     "Techland": {
       "alerted": false,
-      "fails": 1,
+      "fails": 0,
       "price": 279900,
-      "sku_status": "UNVERIFIED",
-      "status": "BLOCKED"
+      "sku_status": "VERIFIED",
+      "status": "OK"
     },
     "UCC": {
       "alerted": false,
@@ -58,23 +58,23 @@
   "UN34GSI033": {
     "Ryans": {
       "alerted": true,
-      "fails": 6,
+      "fails": 7,
       "price": 88000,
       "sku_status": "UNVERIFIED",
       "status": "BLOCKED"
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 35,
+      "fails": 36,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
     "Techland": {
       "alerted": false,
-      "fails": 1,
+      "fails": 0,
       "price": 87000,
-      "sku_status": "UNVERIFIED",
-      "status": "BLOCKED"
+      "sku_status": "VERIFIED",
+      "status": "OK"
     },
     "UCC": {
       "alerted": false,
@@ -87,7 +87,7 @@
   "UN34RSI01X": {
     "Ryans": {
       "alerted": true,
-      "fails": 6,
+      "fails": 7,
       "last_change": "2026-12-12",
       "price": 66500,
       "sku_status": "UNVERIFIED",
@@ -95,17 +95,17 @@
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 35,
+      "fails": 36,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
     "Techland": {
       "alerted": false,
-      "fails": 1,
+      "fails": 0,
       "last_change": "2026-12-13",
       "price": 66000,
-      "sku_status": "UNVERIFIED",
-      "status": "BLOCKED"
+      "sku_status": "VERIFIED",
+      "status": "OK"
     },
     "UCC": {
       "alerted": false,
@@ -118,7 +118,7 @@
   "UN34YSI024": {
     "Ryans": {
       "alerted": true,
-      "fails": 6,
+      "fails": 7,
       "last_change": "2026-12-07",
       "price": 79900,
       "sku_status": "UNVERIFIED",
@@ -126,15 +126,15 @@
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 35,
+      "fails": 36,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
     "Techland": {
       "alerted": true,
-      "fails": 35,
+      "fails": 36,
       "sku_status": "UNVERIFIED",
-      "status": "BLOCKED"
+      "status": "NO_MATCH"
     },
     "UCC": {
       "alerted": false,
@@ -147,7 +147,7 @@
   "UN34YSI025": {
     "Ryans": {
       "alerted": true,
-      "fails": 6,
+      "fails": 7,
       "last_change": "2026-12-12",
       "price": 74500,
       "sku_status": "UNVERIFIED",
@@ -155,17 +155,17 @@
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 35,
+      "fails": 36,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
     "Techland": {
       "alerted": false,
-      "fails": 1,
+      "fails": 0,
       "last_change": "2026-12-03",
       "price": 70000,
-      "sku_status": "UNVERIFIED",
-      "status": "BLOCKED"
+      "sku_status": "VERIFIED",
+      "status": "OK"
     },
     "UCC": {
       "alerted": false,
@@ -178,23 +178,23 @@
   "UN35MSI026": {
     "Ryans": {
       "alerted": true,
-      "fails": 6,
+      "fails": 7,
       "price": 85000,
       "sku_status": "UNVERIFIED",
       "status": "BLOCKED"
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 35,
+      "fails": 36,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
     "Techland": {
       "alerted": false,
-      "fails": 1,
+      "fails": 0,
       "price": 85000,
-      "sku_status": "UNVERIFIED",
-      "status": "BLOCKED"
+      "sku_status": "VERIFIED",
+      "status": "OK"
     },
     "UCC": {
       "alerted": false,
@@ -207,7 +207,7 @@
   "UN35MSI027": {
     "Ryans": {
       "alerted": true,
-      "fails": 6,
+      "fails": 7,
       "last_change": "2026-12-10",
       "price": 64500,
       "sku_status": "UNVERIFIED",
@@ -215,16 +215,16 @@
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 35,
+      "fails": 36,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
     "Techland": {
       "alerted": false,
-      "fails": 1,
+      "fails": 0,
       "price": 64500,
-      "sku_status": "UNVERIFIED",
-      "status": "BLOCKED"
+      "sku_status": "VERIFIED",
+      "status": "OK"
     },
     "UCC": {
       "alerted": false,
@@ -237,7 +237,7 @@
   "UN35MSI02B": {
     "Ryans": {
       "alerted": true,
-      "fails": 6,
+      "fails": 7,
       "last_change": "2026-12-12",
       "price": 75990,
       "sku_status": "UNVERIFIED",
@@ -245,18 +245,18 @@
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 34,
+      "fails": 35,
       "price": 77500,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
     "Techland": {
       "alerted": false,
-      "fails": 1,
+      "fails": 0,
       "last_change": "2026-12-09",
       "price": 75990,
-      "sku_status": "UNVERIFIED",
-      "status": "BLOCKED"
+      "sku_status": "VERIFIED",
+      "status": "OK"
     },
     "UCC": {
       "alerted": false,
@@ -269,23 +269,23 @@
   "UN37GSI007": {
     "Ryans": {
       "alerted": true,
-      "fails": 6,
+      "fails": 7,
       "price": 59000,
       "sku_status": "UNVERIFIED",
       "status": "BLOCKED"
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 35,
+      "fails": 36,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
     "Techland": {
       "alerted": false,
-      "fails": 1,
+      "fails": 0,
       "price": 59000,
-      "sku_status": "UNVERIFIED",
-      "status": "BLOCKED"
+      "sku_status": "VERIFIED",
+      "status": "OK"
     },
     "UCC": {
       "alerted": false,
