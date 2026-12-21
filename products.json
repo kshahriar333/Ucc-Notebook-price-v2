@@ -266,13 +266,13 @@
       "UCC": "https://www.ucc.com.bd/acer-travellite-tl14-52m-intel-13th-gen-core-i5-1335u-intel-iris-xe-graphics-business-laptop",
       "Ryans": "",
       "Star Tech": "",
-      "Techland": "https://www.techlandbd.com/acer-travellite-tl14-52m-core-i5-13th-gen-14-fhd-laptop"
+      "Techland": ""
     },
     "match_methods": {
       "UCC": "UCC_SOURCE",
       "Ryans": "NO_MATCH",
       "Star Tech": "NO_MATCH",
-      "Techland": "EXACT_SKU"
+      "Techland": "NO_MATCH"
     },
     "site_errors": {
       "Ryans": "Category unavailable: HTTP 403"
@@ -297,13 +297,13 @@
       "UCC": "https://www.ucc.com.bd/index.php?route=product/product&product_id=5182",
       "Ryans": "",
       "Star Tech": "",
-      "Techland": "https://www.techlandbd.com/acer-predator-helios-neo-16s-ai-16gb-1tb-gaming-laptop"
+      "Techland": ""
     },
     "match_methods": {
       "UCC": "UCC_SOURCE",
       "Ryans": "NO_MATCH",
       "Star Tech": "NO_MATCH",
-      "Techland": "EXACT_SKU"
+      "Techland": "NO_MATCH"
     },
     "site_errors": {
       "Ryans": "Category unavailable: HTTP 403"
