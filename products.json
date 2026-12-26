@@ -173,13 +173,13 @@
       "UCC": "https://www.ucc.com.bd/acer-aspire-3-a325-42-ryzen-3-5300u-un37gsi007-laptop",
       "Ryans": "",
       "Star Tech": "",
-      "Techland": "https://www.techlandbd.com/acer-aspire-3-a325-42-amd-ryzen-3-5300u-laptop"
+      "Techland": ""
     },
     "match_methods": {
       "UCC": "UCC_SOURCE",
       "Ryans": "NO_MATCH",
       "Star Tech": "NO_MATCH",
-      "Techland": "EXACT_SKU"
+      "Techland": "NO_MATCH"
     },
     "site_errors": {
       "Ryans": "Category unavailable: HTTP 403"
