@@ -23,10 +23,12 @@ from bs4 import BeautifulSoup
 BASE = os.path.dirname(os.path.abspath(__file__))
 PRODUCTS_FILE = os.getenv("PRODUCTS_FILE", os.path.join(BASE, "products.json"))
 STATE_FILE = os.getenv("STATE_FILE", os.path.join(BASE, "state.json"))
+HISTORY_FILE = os.getenv("HISTORY_FILE", os.path.join(BASE, "price_history.json"))
 
 SITE_ORDER = ["UCC", "Ryans", "Star Tech", "Techland"]
 MIN_PRICE, MAX_PRICE = 5_000, 2_000_000
 BIG_JUMP = 0.30  # flag price changes bigger than 30 percent
+SUSPECT_JUMP = 1.0  # >100% change vs last verified price: treat as parse error, do not record
 
 HEADERS = {
     "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -45,12 +47,21 @@ PROBLEM_TEXT = {
     "SKU_UNVERIFIED": "SKU could not be confirmed; price not compared",
     "SPEC_MISMATCH": "specification fallback verification failed; price not compared",
     "NO_MATCH": "same-SKU product page not found",
+    "UNVERIFIED_NAME": "product name could not be confirmed; price not recorded",
+    "SUSPECT_PRICE": "price looks like a parsing error; not recorded",
 }
 
 
 # ------------------------------------------------------------------ helpers
 def norm(value):
     return re.sub(r"[^A-Z0-9]", "", str(value or "").upper())
+
+
+def is_degenerate_name(name):
+    """True for names like "Acer" that cannot identify a product (usually a
+    category/brand page mistaken for a product page)."""
+    words = re.findall(r"[A-Za-z0-9]+", str(name or ""))
+    return len(words) < 3
 
 
 def money(n):
@@ -187,6 +198,10 @@ def check_site(site, url, expected_norm, session, expected_identity=None, match_
     h1 = soup.find("h1")
     h1text = re.sub(r"\s+", " ", h1.get_text(" ", strip=True)) if h1 else ""
     text = visible_text(html)
+    if is_degenerate_name(h1text):
+        res.update(status="UNVERIFIED_NAME",
+                   error=f"page heading {h1text!r} does not identify a product")
+        return res
 
     price = (price_from_meta(soup) or price_from_jsonld(soup)
              or price_from_text(text, h1text) or price_from_selectors(soup))
@@ -253,7 +268,8 @@ def now_lines(urls, entries):
             warn = " ⚠️SKU not confirmed" if e.get("sku_status") == "UNVERIFIED" else ""
             lines.append(f"{site}: {money(price)} {tag}{warn}".rstrip())
         else:
-            last = f" | last known {money(price)}" if price else ""
+            seen = f", last verified {e['last_seen']}" if e.get("last_seen") else ""
+            last = f" | stale last known {money(price)}{seen} (not current)" if price else ""
             lines.append(f"{site}: ⚠️ {PROBLEM_TEXT.get(status, status)}{last}")
     return "\n".join(lines)
 
@@ -263,6 +279,7 @@ def run(products, state, fetch_session, now, force_report=False, sleep=1.5):
     """Returns (messages, new_state). No file or network writes here."""
     first_run = not state
     new_state, messages = {}, []
+    category_blocks = {}  # site -> error, reported once per run
     today = now.strftime("%Y-%m-%d")
     stamp = now.strftime("%d %b %Y, %I:%M %p")
 
@@ -282,6 +299,7 @@ def run(products, state, fetch_session, now, force_report=False, sleep=1.5):
                                  "status": "BLOCKED" if site_error else "NO_MATCH",
                                  "price": None, "sku_found": None,
                                  "sku_status": "UNVERIFIED",
+                                 "category_block": bool(site_error),
                                  "error": site_error or "No exact SKU or verified specification match found"}
                 continue
             res = check_site(site, page_url, expected, fetch_session,
@@ -291,30 +309,51 @@ def run(products, state, fetch_session, now, force_report=False, sleep=1.5):
                 expected, display_sku = norm(res["sku_found"]), res["sku_found"]
             time.sleep(sleep)
 
+        if is_degenerate_name(title):
+            for res in results.values():
+                if res["status"] == "OK":
+                    res.update(status="UNVERIFIED_NAME", price=None,
+                               error=f"catalogue name {title!r} does not identify a product")
         prev_all = state.get(key, {})
         entries, changes, problems, recovered = {}, [], [], []
 
         for site, res in results.items():
             prev = prev_all.get(site, {})
             e = dict(prev)
+            old = prev.get("price")
+            if (res["status"] == "OK" and old and res["price"]
+                    and abs(res["price"] - old) / old > SUSPECT_JUMP):
+                # e.g. a category page price (279900) replacing a laptop price.
+                res = dict(res, status="SUSPECT_PRICE", price=None,
+                           error=f"parsed {money(res['price'])} vs last verified {money(old)}")
             if res["status"] == "OK":
-                old, new = prev.get("price"), res["price"]
+                new = res["price"]
                 if old is not None and old != new:
                     changes.append((site, old, new))
                     e["last_change"] = today
                 if prev.get("alerted"):
                     recovered.append(site)
                 e.update(price=new, status="OK", fails=0, alerted=False,
-                         sku_status=res["sku_status"])
+                         sku_status=res["sku_status"], last_seen=today)
+            elif res.get("category_block") or res["status"] == "NO_MATCH":
+                # Site-level absence/block, not a per-product page failure:
+                # do not inflate fail counts run after run, and do not send
+                # one alert per product (category blocks are summarised once
+                # per run below; NO_MATCH is shown in reports).
+                e.update(status=res["status"], sku_status=res["sku_status"])
+                e.setdefault("fails", 0)
             else:
                 fails = prev.get("fails", 0) + 1
                 e.update(status=res["status"], fails=fails, sku_status=res["sku_status"])
-                limit = 1 if res["status"] == "SKU_MISMATCH" else 2
+                limit = 1 if res["status"] in ("SKU_MISMATCH", "UNVERIFIED_NAME", "SUSPECT_PRICE") else 2
                 if fails >= limit and not prev.get("alerted"):
                     problems.append((site, res))
                     e["alerted"] = True
             entries[site] = e
         new_state[key] = entries
+        for site, res in results.items():
+            if res.get("category_block"):
+                category_blocks[site] = res["error"]
 
         # ---- build message for this product
         head = f"{title}\nSKU: {display_sku or 'unknown'}"
@@ -344,6 +383,19 @@ def run(products, state, fetch_session, now, force_report=False, sleep=1.5):
             messages.append(f"{title_line}\n{head}\n\n" + now_lines(urls, entries)
                             + f"\n\n🕒 {stamp}")
 
+    # One clear site-level alert when a retailer category becomes blocked
+    # (or recovers), instead of a problem alert for every product.
+    meta = dict(state.get("_meta", {})) if isinstance(state.get("_meta", {}), dict) else {}
+    prev_blocks = meta.get("category_blocks", {}) if isinstance(meta.get("category_blocks", {}), dict) else {}
+    for site, error in sorted(category_blocks.items()):
+        if prev_blocks.get(site) != error:
+            messages.append(f"⚠️ {site}: category page unavailable ({error}). "
+                            f"{site} prices cannot be checked until this clears; "
+                            f"any older {site} prices are stale, not current.\n\n🕒 {stamp}")
+    for site in sorted(set(prev_blocks) - set(category_blocks)):
+        messages.append(f"✅ {site}: category page can be read again\n\n🕒 {stamp}")
+    meta["category_blocks"] = category_blocks
+    new_state["_meta"] = meta
     return messages, new_state
 
 
@@ -363,9 +415,55 @@ def send_telegram(text, token, chat_id):
 def load_json(path, default):
     try:
         with open(path, encoding="utf-8") as f:
-            return json.load(f)
+            data = json.load(f)
     except FileNotFoundError:
         return default
+    except (ValueError, UnicodeDecodeError, OSError) as exc:
+        print(f"Warning: {path} is unreadable ({exc}); starting from empty data.")
+        return default
+    if not isinstance(data, type(default)):
+        print(f"Warning: {path} has unexpected type {type(data).__name__}; starting from empty data.")
+        return default
+    return data
+
+
+def update_price_history(history, products, new_state, now):
+    """Append one entry per product when its verified prices change.
+
+    Format: {product_id: {"name":..., "sku":..., "entries":
+    [{"date": iso, "prices": {site: price}}]}}. Legacy values (the old
+    hand-written dicts) are preserved under "legacy". Only prices with
+    status OK in new_state are recorded; stale prices are never re-dated.
+    Returns True if history changed."""
+    changed = False
+    for product in products:
+        key = product.get("id")
+        if not key:
+            continue
+        entries_state = new_state.get(key, {})
+        prices = {site: e["price"] for site, e in entries_state.items()
+                  if isinstance(e, dict) and e.get("status") == "OK" and e.get("price")}
+        if not prices:
+            continue
+        record = history.get(key)
+        if not isinstance(record, dict) or "entries" not in record:
+            record = {"legacy": record} if record else {}
+            record["entries"] = []
+            history[key] = record
+        record["name"] = product.get("name")
+        record["sku"] = product.get("sku")
+        last = record["entries"][-1]["prices"] if record["entries"] else None
+        if last != prices:
+            record["entries"].append({"date": now.isoformat(), "prices": prices})
+            changed = True
+    return changed
+
+
+def save_json_atomic(path, data):
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2, ensure_ascii=False, sort_keys=True)
+    os.replace(tmp, path)
 
 
 def main():
@@ -376,7 +474,7 @@ def main():
                  "Add them as GitHub Secrets, or use --dry-run.")
 
     from catalog import build_catalog
-    products = build_catalog()
+    products = build_catalog(write_products=not dry)
     if not products:
         sys.exit("UCC catalogue discovery returned no products.")
     state = load_json(STATE_FILE, {})
@@ -400,9 +498,10 @@ def main():
                    f"Products scanned: {len(products)}\n\n" + "\n\n".join(rows)
                    + f"\n\n🕒 {now.strftime('%d %b %Y, %I:%M %p')}")
         messages.insert(0, summary)
-        new_state["_meta"] = {"baseline_sent": True, "baseline_date": now.isoformat()}
+        new_state["_meta"] = {**new_state.get("_meta", {}), **meta,
+                              "baseline_sent": True, "baseline_date": now.isoformat()}
     else:
-        new_state["_meta"] = meta
+        new_state["_meta"] = {**meta, **new_state.get("_meta", {})}
 
     for m in messages:
         if dry:
@@ -411,11 +510,12 @@ def main():
             send_telegram(m, token, chat_id)   # if this fails, state is NOT saved
     print(f"Done. Messages: {len(messages)}")
 
-    if not dry and new_state != state:
-        tmp = STATE_FILE + ".tmp"
-        with open(tmp, "w", encoding="utf-8") as f:
-            json.dump(new_state, f, indent=2, ensure_ascii=False, sort_keys=True)
-        os.replace(tmp, STATE_FILE)
+    if not dry:
+        history = load_json(HISTORY_FILE, {})
+        if update_price_history(history, products, new_state, now):
+            save_json_atomic(HISTORY_FILE, history)
+        if new_state != state:
+            save_json_atomic(STATE_FILE, new_state)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,6 @@
 """Discover UCC Acer laptops and exact-SKU pages from the three Acer categories."""
 import json
+import os
 import re
 import time
 from urllib.parse import urljoin, urlparse, parse_qsl, urlencode, urlunparse
@@ -7,7 +8,7 @@ from urllib.parse import urljoin, urlparse, parse_qsl, urlencode, urlunparse
 import requests
 from bs4 import BeautifulSoup
 
-from monitor import HEADERS, norm, check_site, visible_text
+from monitor import HEADERS, PRODUCTS_FILE, norm, check_site, visible_text, is_degenerate_name
 from spec_matcher import extract_identity as extract_laptop_identity, compare_laptops
 
 UCC_CATEGORY = "https://www.ucc.com.bd/laptops"
@@ -73,6 +74,12 @@ def is_product_path(url, host):
         return False
     if path in ("laptops", "acer-brand-laptops"):
         return False
+    # Brand/category landing pages such as /acer or
+    # /business-and-productivity-laptops are not product pages; treating
+    # one as a product recorded a category price for UN34YSI024.
+    last = path.rsplit("/", 1)[-1]
+    if "-" not in last or last.endswith("-laptops"):
+        return False
     return True
 
 
@@ -124,10 +131,13 @@ def discover_listing_products(session, category_url, site):
 def extract_identity(html, url):
     soup = BeautifulSoup(html, "html.parser")
     heading = soup.find("h1")
-    title = clean(
-        heading.get_text(" ", strip=True) if heading
-        else (soup.title.get_text(" ", strip=True) if soup.title else url)
-    )
+    h1_title = clean(heading.get_text(" ", strip=True)) if heading else ""
+    tag_title = clean(soup.title.get_text(" ", strip=True)) if soup.title else ""
+    title = h1_title
+    if is_degenerate_name(title) and not is_degenerate_name(tag_title):
+        title = tag_title
+    if not title:
+        title = tag_title or url
     text = clean(soup.get_text(" ", strip=True))
 
     brand_values = []
@@ -210,7 +220,7 @@ def find_verified_match(session, site, reference, index):
     return "", "NO_MATCH"
 
 
-def build_catalog():
+def build_catalog(write_products=True):
     with requests.Session() as session:
         session.headers.update(HEADERS)
 
@@ -264,9 +274,14 @@ def build_catalog():
                 if site in site_errors:
                     product.setdefault("site_errors", {})[site] = site_errors[site]
                 print(f"  {site}: {method}")
-    with open("products.json", "w", encoding="utf-8") as file:
-        json.dump(products, file, ensure_ascii=False, indent=2)
-    print("Saved Acer-only catalogue:", len(products))
+    if write_products:
+        tmp = PRODUCTS_FILE + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as file:
+            json.dump(products, file, ensure_ascii=False, indent=2)
+        os.replace(tmp, PRODUCTS_FILE)
+        print("Saved Acer-only catalogue:", len(products))
+    else:
+        print("Dry run: catalogue not saved:", len(products))
     return products
 
 

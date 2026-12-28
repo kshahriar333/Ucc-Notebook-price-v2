@@ -32,7 +32,9 @@ Required repository Actions secrets:
 - `TELEGRAM_BOT_TOKEN`
 - `TELEGRAM_CHAT_ID`
 
-Enable **Settings → Actions → General → Workflow permissions → Read and write permissions** so the workflow can save `products.json` and `state.json`.
+Enable **Settings → Actions → General → Workflow permissions → Read and write permissions** so the workflow can save `products.json`, `state.json` and `price_history.json`.
+
+`price_history.json` is appended by the monitor whenever a product's verified (status OK) prices change; older hand-written entries are preserved under each product's `legacy` key. A retailer category block (e.g. Ryans HTTP 403) is reported once per site, not once per product, and stale prices are labelled stale with their last-verified date. Prices that jump more than 100% from the last verified price, or come from a page whose heading does not identify a product, are treated as parsing errors and are not recorded.
 
 ## Run locally
 
@@ -44,7 +46,7 @@ python tests/test_catalog.py
 python monitor.py --dry-run
 ```
 
-The dry run accesses live pages but does not send Telegram messages or save monitoring state.
+The dry run accesses live pages but does not send Telegram messages and does not modify `products.json`, `state.json` or `price_history.json`.
 
 ## Coverage notes
 

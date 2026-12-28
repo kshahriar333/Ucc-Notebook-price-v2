@@ -57,5 +57,21 @@ class AcerCatalogueTests(unittest.TestCase):
         self.assertIn("page=2", url)
 
 
-if __name__ == "__main__":
+
+class CategoryPageExclusionTests(unittest.TestCase):
+    def test_brand_and_category_pages_are_not_products(self):
+        self.assertFalse(catalog.is_product_path("https://www.ucc.com.bd/acer","ucc.com.bd"))
+        self.assertFalse(catalog.is_product_path(
+            "https://www.ucc.com.bd/business-and-productivity-laptops","ucc.com.bd"))
+        self.assertTrue(catalog.is_product_path(
+            "https://www.ucc.com.bd/acer-aspire-15-as15-42-laptop","ucc.com.bd"))
+
+    def test_degenerate_h1_falls_back_to_title(self):
+        html="""<html><head><title>Acer Aspire 3 A325-53 Laptop</title></head>
+        <body><h1>Acer</h1><div>Part No: UN.34YSI.024</div></body></html>"""
+        title,sku,is_acer=catalog.extract_identity(html,"https://ucc.com.bd/x")
+        self.assertIn("Aspire 3",title)
+        self.assertEqual(sku,"UN.34YSI.024")
+
+if __name__=="__main__":
     unittest.main()
