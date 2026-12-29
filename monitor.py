@@ -113,7 +113,7 @@ def fetch(url, session):
 # ------------------------------------------------------------------ parsing
 AMT_RE = re.compile(r"(?:৳|Tk\s*|BDT)\s*(\d[\d,]+)|(\d[\d,]+)\s*(?:৳|Tk\b|BDT)", re.I)
 SKU_RE = re.compile(
-    r"\b(?:SKU|MPN|Part\s*(?:No\.?|Number|#))\s*[:#\-]?\s*"
+    r"\b(?:SKU|MPN|Part\s*(?:No\.?|Number|#)(?:\s*/\s*MPN)?)\s*[:#\-]?\s*"
     r"([A-Za-z0-9](?=[A-Za-z0-9.\-/_]*\d)[A-Za-z0-9.\-/_]{3,})", re.I)
 PRICE_SELECTORS = [".price-new", ".special-price", "[itemprop=price]",
                    ".product-price", ".price"]
@@ -205,8 +205,8 @@ def check_site(site, url, expected_norm, session, expected_identity=None, match_
 
     price = (price_from_meta(soup) or price_from_jsonld(soup)
              or price_from_text(text, h1text) or price_from_selectors(soup))
-    labeled = SKU_RE.findall(text)
-    first = labeled[0].strip(".") if labeled else None
+    labeled = [v.strip(".") for v in SKU_RE.findall(text) if not v.strip(".").isdigit()]
+    first = labeled[0] if labeled else None
     res["sku_found"] = first
 
     if expected_norm:
@@ -215,17 +215,22 @@ def check_site(site, url, expected_norm, session, expected_identity=None, match_
         else:
             res["sku_status"] = "PRESENT" if expected_norm in norm(text) else "UNVERIFIED"
 
-    if match_method == "SPEC_MATCH" and expected_identity:
+    if match_method in ("SPEC_MATCH", "KNOWN_URL") and expected_identity:
         from spec_matcher import LaptopIdentity, extract_identity, compare_laptops
         candidate = extract_identity(h1text, text)
         reference = LaptopIdentity(**{k: expected_identity.get(k) for k in LaptopIdentity.__dataclass_fields__})
         decision = compare_laptops(reference, candidate)
+        # A known-URL page may verify by exact manufacturer SKU even when
+        # its spec text is too thin for a full spec fingerprint.
+        if (not decision["matched"] and match_method == "KNOWN_URL"
+                and res["sku_status"] in ("VERIFIED", "PRESENT")):
+            decision = {"matched": True, "method": "KNOWN_URL", "reasons": []}
         if not decision["matched"]:
             res["status"] = "SPEC_MISMATCH"
             res["error"] = "; ".join(decision.get("reasons", []))
             price = None
         else:
-            res["sku_status"] = "SPEC_MATCH"
+            res["sku_status"] = match_method
 
     if res["status"] == "SPEC_MISMATCH":
         pass

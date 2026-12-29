@@ -130,5 +130,31 @@ class ReviewFixTests(unittest.TestCase):
         self.assertFalse(monitor.update_price_history(history,self.product,state,self.now))
         self.assertEqual(len(history[SKU]["entries"]),1)
 
+
+class KnownUrlMonitorTests(unittest.TestCase):
+    def test_known_url_star_tech_page_price_read(self):
+        identity = {"brand": "Acer", "series": "ASPIRE 15", "model": "AS15-42",
+                    "processor": "RYZEN 5 7430U", "ram_gb": 16, "ram_type": "DDR4",
+                    "storage_gb": 512, "storage_type": "SSD", "sku": SKU}
+        html = """<html><head><meta property="product:price:amount" content="76900"></head>
+        <body><h1>Acer Aspire 15 AS15-42-R5 Ryzen 5 7430U 15.6 FHD Laptop</h1>
+        <p>Product Code: 31245</p><p>RAM 16GB RAM Type DDR4
+        Storage Type PCIe Gen3 NVMe SSD Storage Capacity 512GB</p></body></html>"""
+        r = monitor.check_site("Star Tech", "star", monitor.norm(SKU),
+                               FakeSession({"star": html}), identity, "KNOWN_URL")
+        self.assertEqual(r["status"], "OK")
+        self.assertEqual(r["price"], 76900)
+    def test_known_url_wrong_spec_price_not_compared(self):
+        identity = {"brand": "Acer", "series": "ASPIRE 15", "model": "AS15-42",
+                    "processor": "RYZEN 5 7430U", "ram_gb": 16, "ram_type": "DDR4",
+                    "storage_gb": 512, "storage_type": "SSD", "sku": SKU}
+        html = """<html><body><h1>Acer Aspire 15 AS15-42-R5 Ryzen 5 7430U Laptop</h1>
+        <p>Product Code: 31245</p><p>RAM 8GB RAM Type DDR4
+        Storage 512GB PCIe Gen3 NVMe SSD</p><p>৳69,900</p></body></html>"""
+        r = monitor.check_site("Star Tech", "star", monitor.norm(SKU),
+                               FakeSession({"star": html}), identity, "KNOWN_URL")
+        self.assertEqual(r["status"], "SPEC_MISMATCH")
+        self.assertIsNone(r["price"])
+
 if __name__=="__main__":
     unittest.main()
