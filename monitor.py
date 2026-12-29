@@ -185,6 +185,106 @@ def price_from_selectors(soup):
     return None
 
 
+# Star Tech's meta/OG price is the regular price; the displayed selling
+# (cash/special) price in the product price block can be lower, e.g.
+# Aspire 3 A325-53-i3 meta ৳72,500 vs displayed ৳70,000 (2026-12-29).
+# The price block shows the selling price first, then the regular price,
+# with "Save: ..." and EMI amounts nearby that must never be recorded.
+SELLING_LABEL_RE = re.compile(
+    r"\b(special|cash\s*discount|discount|selling|offer)\s+price\s*[:\-]?\s*"
+    r"(?:৳|Tk\.?|BDT)?\s*(\d[\d,]+)", re.I)
+PLAIN_PRICE_LABEL_RE = re.compile(
+    r"\bprice\s*[:\-]\s*(?:৳|Tk\.?|BDT)?\s*(\d[\d,]+)", re.I)
+NON_PRICE_CONTEXT_RE = re.compile(
+    r"\b(save|emi|installment|gift|voucher)\b[^0-9]{0,20}$", re.I)
+
+
+def _plausible_selling(value, meta_price):
+    """A selling price close to (but not above) the regular/meta price.
+    The 0.6 floor also excludes Save amounts and EMI monthly amounts,
+    which are far below the product price."""
+    if not value:
+        return False
+    if meta_price:
+        return 0.6 * meta_price <= value <= meta_price
+    return True
+
+
+def _displayed_amounts(window):
+    """Currency amounts in the price-block window, excluding amounts
+    labelled as savings, EMI/installments or gift vouchers."""
+    amounts = []
+    for m in AMT_RE.finditer(window):
+        value = to_int(m.group(1) or m.group(2))
+        if not value:
+            continue
+        before = window[max(0, m.start() - 40):m.start()]
+        after = window[m.end():m.end() + 30].lower()
+        if NON_PRICE_CONTEXT_RE.search(before):
+            continue
+        if re.match(r"\s*(/month|per month|gift|voucher)", after):
+            continue
+        amounts.append((value, m.start(), m.end()))
+    return amounts
+
+
+def price_from_startech_display(soup, text, h1text, meta_price):
+    """Displayed selling price from a Star Tech product page, or None.
+
+    Only the price block after the product heading (up to the
+    Specification section) is considered, so related-product prices
+    further down the page cannot be picked up."""
+    # 1. Explicit selling-price markup, if the theme provides it.
+    for sel in (".price-new", ".special-price"):
+        for tag in soup.select(sel):
+            match = AMT_RE.search(tag.get_text(" ", strip=True))
+            value = to_int(match.group(1) or match.group(2)) if match else None
+            if _plausible_selling(value, meta_price):
+                return value
+
+    start = text.find(h1text) if h1text else -1
+    if start < 0:
+        return None
+    window = text[start:start + 3000]
+    spec_at = window.find(" Specification ")
+    if spec_at > 0:
+        window = window[:spec_at]
+
+    # 2. Explicit "Special Price:"-style labels, then a plain "Price:"
+    #    label that is not part of "Regular Price:".
+    for match in SELLING_LABEL_RE.finditer(window):
+        value = to_int(match.group(2))
+        if _plausible_selling(value, meta_price):
+            return value
+    for match in PLAIN_PRICE_LABEL_RE.finditer(window):
+        if re.search(r"\b(regular|special|discount|selling|offer)\s+$",
+                     window[max(0, match.start() - 20):match.start()], re.I):
+            continue
+        value = to_int(match.group(1))
+        if _plausible_selling(value, meta_price):
+            return value
+
+    # 3. Unlabelled price block: selling price first, regular price
+    #    (the meta price) right after it; or regular first, then selling.
+    amounts = _displayed_amounts(window)
+    if not amounts:
+        return None
+    first = amounts[0][0]
+    if meta_price and first == meta_price:
+        if len(amounts) > 1:
+            second, second_start, _ = amounts[1]
+            if (second_start - amounts[0][2] < 200
+                    and second < meta_price
+                    and _plausible_selling(second, meta_price)):
+                return second
+        return meta_price  # no discount displayed
+    if _plausible_selling(first, meta_price):
+        if meta_price or (len(amounts) > 1 and amounts[1][0] > first
+                          and amounts[1][1] - amounts[0][2] < 200):
+            return first
+    return None
+
+
 def check_site(site, url, expected_norm, session, expected_identity=None, match_method=None):
     res = {"site": site, "url": url, "status": "OK", "price": None,
            "sku_found": None, "sku_status": "UNVERIFIED", "error": ""}
@@ -203,8 +303,16 @@ def check_site(site, url, expected_norm, session, expected_identity=None, match_
                    error=f"page heading {h1text!r} does not identify a product")
         return res
 
-    price = (price_from_meta(soup) or price_from_jsonld(soup)
-             or price_from_text(text, h1text) or price_from_selectors(soup))
+    meta_price = price_from_meta(soup)
+    if site == "Star Tech":
+        # Meta/OG carries the regular price; prefer the displayed
+        # selling price when the page shows a lower one.
+        price = (price_from_startech_display(soup, text, h1text, meta_price)
+                 or meta_price or price_from_jsonld(soup)
+                 or price_from_text(text, h1text) or price_from_selectors(soup))
+    else:
+        price = (meta_price or price_from_jsonld(soup)
+                 or price_from_text(text, h1text) or price_from_selectors(soup))
     labeled = [v.strip(".") for v in SKU_RE.findall(text) if not v.strip(".").isdigit()]
     first = labeled[0] if labeled else None
     res["sku_found"] = first

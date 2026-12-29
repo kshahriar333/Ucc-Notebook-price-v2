@@ -156,5 +156,68 @@ class KnownUrlMonitorTests(unittest.TestCase):
         self.assertEqual(r["status"], "SPEC_MISMATCH")
         self.assertIsNone(r["price"])
 
+class StarTechSellingPriceTests(unittest.TestCase):
+    """Star Tech meta/OG price is the regular price; the displayed
+    selling price in the price block must win (2026-12-29 examples:
+    A325-53-i3 meta 72500 vs displayed 70000)."""
+    def star_page(self, meta, body, sku="UN.34YSI.025"):
+        return (f'<html><head><meta property="product:price:amount" '
+                f'content="{meta}"></head><body>'
+                f'<h1>Acer Aspire 3 A325-53-i3 Core i3 Laptop</h1>{body}'
+                f'<p>Product Code: 52663</p><p>Part No: {sku}</p>'
+                f'</body></html>')
+
+    def check(self, html, site="Star Tech", sku="UN.34YSI.025"):
+        return monitor.check_site(site, "star", monitor.norm(sku),
+                                  FakeSession({"star": html}))
+
+    def test_discounted_displayed_price_beats_meta(self):
+        html = self.star_page(72500, "<p>70,000৳ 72,500৳</p><p>Save: 2,500৳</p>")
+        r = self.check(html)
+        self.assertEqual(r["status"], "OK")
+        self.assertEqual(r["price"], 70000)
+
+    def test_labelled_special_price_beats_meta(self):
+        html = self.star_page(
+            115000,
+            "<p>Regular Price: 115,000৳</p><p>Special Price: 112,500৳</p>"
+            "<p>Save: 2,500৳</p>", sku="A715-79G")
+        r = self.check(html, sku="A715-79G")
+        self.assertEqual(r["price"], 112500)
+
+    def test_no_discount_meta_equals_displayed(self):
+        html = self.star_page(76900, "<p>76,900৳</p>", sku=SKU)
+        r = self.check(html, sku=SKU)
+        self.assertEqual(r["price"], 76900)
+
+    def test_emi_and_save_amounts_never_picked(self):
+        html = self.star_page(
+            72500,
+            "<p>Save: 2,500৳</p><p>EMI starts at 6,042৳/month</p>"
+            "<p>Price: 70,000৳</p><p>Regular Price: 72,500৳</p>"
+            "<p>Gift: 1000 Tk Star Tech Gift Voucher</p>")
+        r = self.check(html)
+        self.assertEqual(r["price"], 70000)
+
+    def test_price_new_selector_beats_meta(self):
+        html = self.star_page(
+            85900,
+            '<p><span class="price-new">84,900৳</span> '
+            '<span class="price-old">85,900৳</span></p>')
+        r = self.check(html)
+        self.assertEqual(r["price"], 84900)
+
+    def test_implausibly_low_amount_falls_back_to_meta(self):
+        # A stray low amount (accessory/related item) far below the
+        # regular price must not replace it.
+        html = self.star_page(72500, "<p>30,000৳</p><p>72,500৳</p>")
+        r = self.check(html)
+        self.assertEqual(r["price"], 72500)
+
+    def test_other_sites_keep_meta_first(self):
+        html = self.star_page(72500, "<p>70,000৳ 72,500৳</p>")
+        r = self.check(html, site="Techland")
+        self.assertEqual(r["price"], 72500)
+
 if __name__=="__main__":
     unittest.main()

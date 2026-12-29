@@ -19,8 +19,9 @@ Competitor products are discovered only from the three Acer category pages above
 2. Build an index of Acer product pages from each supplied retailer category.
 3. Match by exact normalized manufacturer SKU / Part Number first. A retailer's internal numeric "Product Code" (Star Tech prints one on every page) is not a manufacturer SKU and is ignored. If a manufacturer SKU is missing on either side, use a strict Acer specification fallback: series/model, full processor, RAM capacity/type, and storage capacity/type (including PCIe/Gen3/Gen4 NVMe wording and retailer spec-table formats). If both sides show different manufacturer SKUs, reject the match.
 4. Missing required specifications or conflicting processor/RAM/storage/model means no price comparison. Each accepted fallback is marked `SPEC_MATCH` and re-verified before reading its price. A small hand-verified URL list (`KNOWN_URLS` in `catalog.py`) is tried last and only accepted after the fetched page re-verifies against the UCC reference; it is skipped for a retailer whose category page is blocked.
-5. Save previous verified prices in `state.json`.
-6. Send Telegram alerts when a verified price changes, a monitored page repeatedly fails, or a page recovers.
+5. For Star Tech, record the displayed selling (special/cash) price from the product price block when it is lower than the page's meta/OG price, which carries the regular price; Save/EMI amounts are never recorded as the price. Other retailers keep meta/structured-data price priority.
+6. Save previous verified prices in `state.json`.
+7. Send Telegram alerts when a verified price changes, a monitored page repeatedly fails, or a page recovers.
 
 The first successful run sends one Telegram baseline summary even if an older `state.json` already exists. Later runs send price-change/recovery alerts rather than repeating the baseline. Unmatched products are reported as not found/unverified; the system does not invent competitor prices.
 
