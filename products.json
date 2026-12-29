@@ -266,13 +266,13 @@
       "UCC": "https://www.ucc.com.bd/acer-travellite-tl14-52m-intel-13th-gen-core-i5-1335u-intel-iris-xe-graphics-business-laptop",
       "Ryans": "",
       "Star Tech": "",
-      "Techland": ""
+      "Techland": "https://www.techlandbd.com/acer-travellite-tl14-52m-core-i5-13th-gen-14-fhd-laptop"
     },
     "match_methods": {
       "UCC": "UCC_SOURCE",
       "Ryans": "NO_MATCH",
       "Star Tech": "NO_MATCH",
-      "Techland": "NO_MATCH"
+      "Techland": "EXACT_SKU"
     },
     "site_errors": {
       "Ryans": "Category unavailable: HTTP 403"
