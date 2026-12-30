@@ -36,7 +36,7 @@
     "sku": "UN.34YSI.024",
     "identity": {
       "brand": "Acer",
-      "series": "ASPIRE 7",
+      "series": "ASPIRE 18",
       "model": "AN516-74G1",
       "processor": "CORE ULTRA 7 255HX",
       "ram_gb": 16,
@@ -47,6 +47,99 @@
     },
     "urls": {
       "UCC": "https://www.ucc.com.bd/acer",
+      "Ryans": "",
+      "Star Tech": "",
+      "Techland": ""
+    },
+    "match_methods": {
+      "UCC": "UCC_SOURCE",
+      "Ryans": "NO_MATCH",
+      "Star Tech": "NO_MATCH",
+      "Techland": "NO_MATCH"
+    },
+    "site_errors": {
+      "Ryans": "Category unavailable: HTTP 403"
+    }
+  },
+  {
+    "id": "UN38BSI002",
+    "name": "Acer Aspire 15 AS15-39-R3 (UN.38BSI.002) Ryzen 3 3200U 8GB DDR4 3200MHz 512GB NVMe SSD 15.6 Inch FHD IPS 38Whr Pure Silver Laptop",
+    "sku": "UN.38BSI.002",
+    "identity": {
+      "brand": "Acer",
+      "series": "ASPIRE 15",
+      "model": "AS15-39",
+      "processor": "RYZEN 3 3200U",
+      "ram_gb": 8,
+      "ram_type": "DDR4",
+      "storage_gb": 512,
+      "storage_type": "SSD",
+      "sku": "UN.38BSI.002"
+    },
+    "urls": {
+      "UCC": "https://www.ucc.com.bd/acer-aspire-15-as15-39-r3-3200u-un38bsi002-laptop",
+      "Ryans": "",
+      "Star Tech": "",
+      "Techland": ""
+    },
+    "match_methods": {
+      "UCC": "UCC_SOURCE",
+      "Ryans": "NO_MATCH",
+      "Star Tech": "NO_MATCH",
+      "Techland": "NO_MATCH"
+    },
+    "site_errors": {
+      "Ryans": "Category unavailable: HTTP 403"
+    }
+  },
+  {
+    "id": "UN38BSI009",
+    "name": "Acer Aspire 15 AS15-39-R3 (UN.38BSI.009) Ryzen 3 3200U 8GB DDR4 3200MHz 256GB NVMe SSD 15.6 Inch FHD IPS 38Whr Pure Silver Laptop",
+    "sku": "UN.38BSI.009",
+    "identity": {
+      "brand": "Acer",
+      "series": "ASPIRE 15",
+      "model": "AS15-39",
+      "processor": "RYZEN 3 3200U",
+      "ram_gb": 8,
+      "ram_type": "DDR4",
+      "storage_gb": 256,
+      "storage_type": "SSD",
+      "sku": "UN.38BSI.009"
+    },
+    "urls": {
+      "UCC": "https://www.ucc.com.bd/acer-aspire-15-as15-39-r3-3200u-un38bsi009-laptop",
+      "Ryans": "",
+      "Star Tech": "",
+      "Techland": ""
+    },
+    "match_methods": {
+      "UCC": "UCC_SOURCE",
+      "Ryans": "NO_MATCH",
+      "Star Tech": "NO_MATCH",
+      "Techland": "NO_MATCH"
+    },
+    "site_errors": {
+      "Ryans": "Category unavailable: HTTP 403"
+    }
+  },
+  {
+    "id": "UN38BSI00A",
+    "name": "Acer Aspire 15 AS15-39-R5 (UN.38BSI.00A) Ryzen 5 3500U 8GB DDR4 3200MHz 256GB NVMe SSD 15.6 Inch FHD IPS 38Whr Pure Silver Laptop",
+    "sku": "UN.38BSI.00A",
+    "identity": {
+      "brand": "Acer",
+      "series": "ASPIRE 15",
+      "model": "AS15-39",
+      "processor": "RYZEN 5 3500U",
+      "ram_gb": 8,
+      "ram_type": "DDR4",
+      "storage_gb": 256,
+      "storage_type": "SSD",
+      "sku": "UN.38BSI.00A"
+    },
+    "urls": {
+      "UCC": "https://www.ucc.com.bd/acer-aspire-15-as15-39-r5-3500u-un38bsi00a-laptop",
       "Ryans": "",
       "Star Tech": "",
       "Techland": ""
@@ -124,6 +217,68 @@
     }
   },
   {
+    "id": "UN35MSI02F",
+    "name": "Acer Aspire 15 AS15-42-R7 (UN.35MSI.02F) Ryzen 7 7730U 8GB DDR4 3200MHz 512GB NVMe SSD 15.6 Inch FHD IPS 55Whr Pure Silver Backlit Laptop",
+    "sku": "UN.35MSI.02F",
+    "identity": {
+      "brand": "Acer",
+      "series": "ASPIRE 15",
+      "model": "AS15-42",
+      "processor": "RYZEN 7 7730U",
+      "ram_gb": 8,
+      "ram_type": "DDR4",
+      "storage_gb": 512,
+      "storage_type": "SSD",
+      "sku": "UN.35MSI.02F"
+    },
+    "urls": {
+      "UCC": "https://www.ucc.com.bd/acer-aspire-15-as15-42-r7-7730u-un35msi02f-laptop",
+      "Ryans": "",
+      "Star Tech": "",
+      "Techland": ""
+    },
+    "match_methods": {
+      "UCC": "UCC_SOURCE",
+      "Ryans": "NO_MATCH",
+      "Star Tech": "NO_MATCH",
+      "Techland": "NO_MATCH"
+    },
+    "site_errors": {
+      "Ryans": "Category unavailable: HTTP 403"
+    }
+  },
+  {
+    "id": "UN34YSI02P",
+    "name": "Acer Aspire 3 A324-53-C3 (UN.34YSI.02P) Intel Core 3 100U 8GB 3200MHz 512GB Gen3 NVMe SSD 14 Inch FHD IPS 45.6Whr Steel Gray Laptop",
+    "sku": "UN.34YSI.02P",
+    "identity": {
+      "brand": "Acer",
+      "series": "ASPIRE 3",
+      "model": null,
+      "processor": "CORE 3 100U",
+      "ram_gb": 8,
+      "ram_type": null,
+      "storage_gb": null,
+      "storage_type": null,
+      "sku": "UN.34YSI.02P"
+    },
+    "urls": {
+      "UCC": "https://www.ucc.com.bd/acer-aspire-3-a324-53-c3-100u-un34ysi02p-laptop",
+      "Ryans": "",
+      "Star Tech": "",
+      "Techland": ""
+    },
+    "match_methods": {
+      "UCC": "UCC_SOURCE",
+      "Ryans": "NO_MATCH",
+      "Star Tech": "NO_MATCH",
+      "Techland": "NO_MATCH"
+    },
+    "site_errors": {
+      "Ryans": "Category unavailable: HTTP 403"
+    }
+  },
+  {
     "id": "UN34RSI01X",
     "name": "Acer Aspire 3 A324-53 (UN.34RSI.01X) Intel Core 3 100U 8GB DDR4 RAM 256GB Gen4 NVMe 14 Inch FHD IPS Display Steel Gray Laptop",
     "sku": "UN.34RSI.01X",
@@ -149,6 +304,130 @@
       "Ryans": "NO_MATCH",
       "Star Tech": "NO_MATCH",
       "Techland": "EXACT_SKU"
+    },
+    "site_errors": {
+      "Ryans": "Category unavailable: HTTP 403"
+    }
+  },
+  {
+    "id": "UN382SI00S01",
+    "name": "Acer Aspire 3 A325-39-R3 (UN.382SI.00S01) Ryzen 3 3200U 8GB DDR4 3200MHz 512GB NVMe SSD 15.6 Inch FHD IPS 45.6Whr Dark Blue Laptop",
+    "sku": "UN.382SI.00S01",
+    "identity": {
+      "brand": "Acer",
+      "series": "ASPIRE 3",
+      "model": null,
+      "processor": "RYZEN 3 3200U",
+      "ram_gb": 8,
+      "ram_type": "DDR4",
+      "storage_gb": 512,
+      "storage_type": "SSD",
+      "sku": "UN.382SI.00S01"
+    },
+    "urls": {
+      "UCC": "https://www.ucc.com.bd/acer-aspire-3-a325-39-r3-3200u-un382si00s01-laptop",
+      "Ryans": "",
+      "Star Tech": "",
+      "Techland": ""
+    },
+    "match_methods": {
+      "UCC": "UCC_SOURCE",
+      "Ryans": "NO_MATCH",
+      "Star Tech": "NO_MATCH",
+      "Techland": "NO_MATCH"
+    },
+    "site_errors": {
+      "Ryans": "Category unavailable: HTTP 403"
+    }
+  },
+  {
+    "id": "UN382SI00U",
+    "name": "Acer Aspire 3 A325-39-R3 (UN.382SI.00U) Ryzen 3 3200U 8GB DDR4 3200MHz 512GB NVMe SSD 15.6 Inch FHD IPS 45.6Whr Pure Silver Laptop",
+    "sku": "UN.382SI.00U",
+    "identity": {
+      "brand": "Acer",
+      "series": "ASPIRE 3",
+      "model": null,
+      "processor": "RYZEN 3 3200U",
+      "ram_gb": 8,
+      "ram_type": "DDR4",
+      "storage_gb": 512,
+      "storage_type": "SSD",
+      "sku": "UN.382SI.00U"
+    },
+    "urls": {
+      "UCC": "https://www.ucc.com.bd/acer-aspire-3-a325-39-r3-3200u-un382si00u-laptop",
+      "Ryans": "",
+      "Star Tech": "",
+      "Techland": ""
+    },
+    "match_methods": {
+      "UCC": "UCC_SOURCE",
+      "Ryans": "NO_MATCH",
+      "Star Tech": "NO_MATCH",
+      "Techland": "NO_MATCH"
+    },
+    "site_errors": {
+      "Ryans": "Category unavailable: HTTP 403"
+    }
+  },
+  {
+    "id": "UN382SI00S02",
+    "name": "Acer Aspire 3 A325-39-R5 (UN.382SI.00S02) Ryzen 5 3500U 8GB DDR4 3200MHz 512GB NVMe SSD 15.6 Inch FHD IPS 45.6Whr Pure Silver Laptop",
+    "sku": "UN.382SI.00S02",
+    "identity": {
+      "brand": "Acer",
+      "series": "ASPIRE 3",
+      "model": null,
+      "processor": "RYZEN 5 3500U",
+      "ram_gb": 8,
+      "ram_type": "DDR4",
+      "storage_gb": 512,
+      "storage_type": "SSD",
+      "sku": "UN.382SI.00S02"
+    },
+    "urls": {
+      "UCC": "https://www.ucc.com.bd/acer-aspire-3-a325-39-r5-3500u-un382si00s02-laptop",
+      "Ryans": "",
+      "Star Tech": "",
+      "Techland": ""
+    },
+    "match_methods": {
+      "UCC": "UCC_SOURCE",
+      "Ryans": "NO_MATCH",
+      "Star Tech": "NO_MATCH",
+      "Techland": "NO_MATCH"
+    },
+    "site_errors": {
+      "Ryans": "Category unavailable: HTTP 403"
+    }
+  },
+  {
+    "id": "UN382SI00T",
+    "name": "Acer Aspire 3 A325-39-R5 (UN.382SI.00T) Ryzen 5 3500U 8GB DDR4 3200MHz 512GB NVMe SSD 15.6 Inch FHD IPS 45.6Whr Dark Blue Laptop",
+    "sku": "UN.382SI.00T",
+    "identity": {
+      "brand": "Acer",
+      "series": "ASPIRE 3",
+      "model": null,
+      "processor": "RYZEN 5 3500U",
+      "ram_gb": 8,
+      "ram_type": "DDR4",
+      "storage_gb": 512,
+      "storage_type": "SSD",
+      "sku": "UN.382SI.00T"
+    },
+    "urls": {
+      "UCC": "https://www.ucc.com.bd/acer-aspire-3-a325-39-r5-3500u-un382si00t-laptop",
+      "Ryans": "",
+      "Star Tech": "",
+      "Techland": ""
+    },
+    "match_methods": {
+      "UCC": "UCC_SOURCE",
+      "Ryans": "NO_MATCH",
+      "Star Tech": "NO_MATCH",
+      "Techland": "NO_MATCH"
     },
     "site_errors": {
       "Ryans": "Category unavailable: HTTP 403"
@@ -217,6 +496,68 @@
     }
   },
   {
+    "id": "UN34YSI013",
+    "name": "Acer Aspire 3 A325-53-i3 (UN.34YSI.013) Intel Core i3-1305U 8GB 3200MHz 512GB Gen3 NVMe SSD 15.6 Inch FHD IPS 55Whr Pure Silver Laptop",
+    "sku": "UN.34YSI.013",
+    "identity": {
+      "brand": "Acer",
+      "series": "ASPIRE 3",
+      "model": null,
+      "processor": "CORE I3-1305U",
+      "ram_gb": 8,
+      "ram_type": null,
+      "storage_gb": null,
+      "storage_type": null,
+      "sku": "UN.34YSI.013"
+    },
+    "urls": {
+      "UCC": "https://www.ucc.com.bd/acer-aspire-3-a325-53-i3-i3-1305u-un34ysi013-laptop",
+      "Ryans": "",
+      "Star Tech": "",
+      "Techland": ""
+    },
+    "match_methods": {
+      "UCC": "UCC_SOURCE",
+      "Ryans": "NO_MATCH",
+      "Star Tech": "NO_MATCH",
+      "Techland": "NO_MATCH"
+    },
+    "site_errors": {
+      "Ryans": "Category unavailable: HTTP 403"
+    }
+  },
+  {
+    "id": "UN34YSI02M",
+    "name": "Acer Aspire 3 A325-53-i3 (UN.34YSI.02M) Intel Core i3-1315U 8GB 3200MHz 512GB Gen3 NVMe SSD 15.6 Inch FHD IPS 55Whr Pure Silver Laptop",
+    "sku": "UN.34YSI.02M",
+    "identity": {
+      "brand": "Acer",
+      "series": "ASPIRE 3",
+      "model": null,
+      "processor": "CORE I3-1315U",
+      "ram_gb": 8,
+      "ram_type": null,
+      "storage_gb": null,
+      "storage_type": null,
+      "sku": "UN.34YSI.02M"
+    },
+    "urls": {
+      "UCC": "https://www.ucc.com.bd/acer-aspire-3-a325-53-i3-i3-1315u-un34ysi02m-laptop",
+      "Ryans": "",
+      "Star Tech": "",
+      "Techland": ""
+    },
+    "match_methods": {
+      "UCC": "UCC_SOURCE",
+      "Ryans": "NO_MATCH",
+      "Star Tech": "NO_MATCH",
+      "Techland": "NO_MATCH"
+    },
+    "site_errors": {
+      "Ryans": "Category unavailable: HTTP 403"
+    }
+  },
+  {
     "id": "A71579G",
     "name": "Acer Aspire 7 A715-79G Intel Core 5 210H 16GB DDR4 512 PCIe NVMe RTX 3050 4GB Graphics FHD IPS 144Hz Flame Black Gaming Laptop",
     "sku": "A715-79G",
@@ -233,6 +574,68 @@
     },
     "urls": {
       "UCC": "https://www.ucc.com.bd/acer-aspire-7-a715-79g-intel-core-5-210h-16gb-ddr4-512-pcie-nvme-rtx-3050-4gb-graphics-fhd-ips-144hz-flame-black-gaming-laptop",
+      "Ryans": "",
+      "Star Tech": "",
+      "Techland": ""
+    },
+    "match_methods": {
+      "UCC": "UCC_SOURCE",
+      "Ryans": "NO_MATCH",
+      "Star Tech": "NO_MATCH",
+      "Techland": "NO_MATCH"
+    },
+    "site_errors": {
+      "Ryans": "Category unavailable: HTTP 403"
+    }
+  },
+  {
+    "id": "NXJWJSI001",
+    "name": "Acer Googlebook 14 AI GP714-91N-55Z (NX.JWJSI.001) Intel Core Ultra 5 325 16GB LPDDR5X 512GB NVMe SSD 14 Inch 3K OLED Touch WQXGA+ 120Hz Googlebook OS 71Whr Elemental Blue Laptop",
+    "sku": "NX.JWJSI.001",
+    "identity": {
+      "brand": "Acer",
+      "series": null,
+      "model": "GP714-91N",
+      "processor": "CORE ULTRA 5 325",
+      "ram_gb": 16,
+      "ram_type": null,
+      "storage_gb": 512,
+      "storage_type": "SSD",
+      "sku": "NX.JWJSI.001"
+    },
+    "urls": {
+      "UCC": "https://www.ucc.com.bd/acer-googlebook-14-ai-gp714-91n-55z-325-nxjwjsi001-laptop",
+      "Ryans": "",
+      "Star Tech": "",
+      "Techland": ""
+    },
+    "match_methods": {
+      "UCC": "UCC_SOURCE",
+      "Ryans": "NO_MATCH",
+      "Star Tech": "NO_MATCH",
+      "Techland": "NO_MATCH"
+    },
+    "site_errors": {
+      "Ryans": "Category unavailable: HTTP 403"
+    }
+  },
+  {
+    "id": "NXJWJSI003",
+    "name": "Acer Googlebook 14 AI GP714-91N-72H (NX.JWJSI.003) Intel Core Ultra 7 355 16GB LPDDR5X 512GB NVMe SSD 14 Inch 3K OLED Touch WQXGA+ 120Hz Googlebook OS 71Whr Elemental Blue Laptop",
+    "sku": "NX.JWJSI.003",
+    "identity": {
+      "brand": "Acer",
+      "series": null,
+      "model": "GP714-91N",
+      "processor": "CORE ULTRA 7 355",
+      "ram_gb": 16,
+      "ram_type": null,
+      "storage_gb": 512,
+      "storage_type": "SSD",
+      "sku": "NX.JWJSI.003"
+    },
+    "urls": {
+      "UCC": "https://www.ucc.com.bd/acer-googlebook-14-ai-gp714-91n-72h-355-nxjwjsi003-laptop",
       "Ryans": "",
       "Star Tech": "",
       "Techland": ""
