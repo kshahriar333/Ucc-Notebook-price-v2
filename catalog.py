@@ -1,5 +1,6 @@
 """Discover UCC Acer laptops and exact-SKU pages from the three Acer categories."""
 import json
+import os
 import re
 import time
 from urllib.parse import urljoin, urlparse, parse_qsl, urlencode, urlunparse
@@ -7,8 +8,8 @@ from urllib.parse import urljoin, urlparse, parse_qsl, urlencode, urlunparse
 import requests
 from bs4 import BeautifulSoup
 
-from monitor import HEADERS, norm, check_site, visible_text
-from spec_matcher import extract_identity as extract_laptop_identity, compare_laptops
+from monitor import HEADERS, PRODUCTS_FILE, norm, check_site, visible_text, is_degenerate_name
+from spec_matcher import extract_identity as extract_laptop_identity, compare_laptops, extract_sku
 
 UCC_CATEGORY = "https://www.ucc.com.bd/laptops"
 COMPETITOR_CATEGORIES = {
@@ -73,6 +74,12 @@ def is_product_path(url, host):
         return False
     if path in ("laptops", "acer-brand-laptops"):
         return False
+    # Brand/category landing pages such as /acer or
+    # /business-and-productivity-laptops are not product pages; treating
+    # one as a product recorded a category price for UN34YSI024.
+    last = path.rsplit("/", 1)[-1]
+    if "-" not in last or last.endswith("-laptops"):
+        return False
     return True
 
 
@@ -124,10 +131,13 @@ def discover_listing_products(session, category_url, site):
 def extract_identity(html, url):
     soup = BeautifulSoup(html, "html.parser")
     heading = soup.find("h1")
-    title = clean(
-        heading.get_text(" ", strip=True) if heading
-        else (soup.title.get_text(" ", strip=True) if soup.title else url)
-    )
+    h1_title = clean(heading.get_text(" ", strip=True)) if heading else ""
+    tag_title = clean(soup.title.get_text(" ", strip=True)) if soup.title else ""
+    title = h1_title
+    if is_degenerate_name(title) and not is_degenerate_name(tag_title):
+        title = tag_title
+    if not title:
+        title = tag_title or url
     text = clean(soup.get_text(" ", strip=True))
 
     brand_values = []
@@ -151,16 +161,10 @@ def extract_identity(html, url):
                     brand_values.append(brand)
                 stack.extend(v for v in item.values() if isinstance(v, (dict, list)))
 
-    sku = None
-    patterns = (
-        r"(?:SKU|MPN|Part\s*(?:No\.?|Number|#)|Product\s*Code)\s*[:#\-]?\s*([A-Z0-9][A-Z0-9._/\-]{3,})",
-        r"\b([A-Z]{2}\.[A-Z0-9]{2,12}\.[A-Z0-9]{2,12})\b",
-    )
-    for pattern in patterns:
-        match = re.search(pattern, text, re.I)
-        if match:
-            sku = match.group(1).strip(".")
-            break
+    # Manufacturer part number only: a retailer's internal numeric
+    # "Product Code" (Star Tech prints one on every page) is not a SKU
+    # and must not block spec matching. See spec_matcher.extract_sku.
+    sku = extract_sku(text)
     is_acer = "acer" in title.lower() or any("acer" in str(v).lower() for v in brand_values)
     return title, sku, is_acer
 
@@ -187,7 +191,34 @@ def identity_from_dict(data):
     return LaptopIdentity(**{k: data.get(k) for k in LaptopIdentity.__dataclass_fields__})
 
 
-def find_verified_match(session, site, reference, index):
+def verify_known_url(session, site, reference):
+    """KNOWN_URLS fallback: fetch the hand-verified page and re-verify its
+    identity against the UCC reference before trusting it. A dead link, a
+    non-Acer page, or a spec/SKU conflict means no match."""
+    key = norm(reference.get("id")) or norm(reference.get("sku"))
+    url = KNOWN_URLS.get(key, {}).get(site)
+    if not url:
+        return "", "NO_MATCH"
+    try:
+        html = get(session, url)
+    except Exception as exc:
+        print(f"    {site}: KNOWN_URL fetch failed ({type(exc).__name__}: {str(exc)[:100]})")
+        return "", "NO_MATCH"
+    title, _sku, is_acer = extract_identity(html, url)
+    if not is_acer:
+        print(f"    {site}: KNOWN_URL page is not an Acer product, ignoring")
+        return "", "NO_MATCH"
+    candidate = extract_laptop_identity(title, visible_text(html))
+    decision = compare_laptops(identity_from_dict(reference["identity"]), candidate)
+    if decision["matched"]:
+        print(f"    {site}: KNOWN_URL verified ({decision['method']}) -> {url}")
+        return url, "KNOWN_URL"
+    print(f"    {site}: KNOWN_URL rejected ({decision['method']}: "
+          f"{'; '.join(decision.get('reasons', []))})")
+    return "", "NO_MATCH"
+
+
+def find_verified_match(session, site, reference, index, allow_known_url=True):
     ref_identity = identity_from_dict(reference["identity"])
     # Pass 1: exact SKU match always wins, regardless of category ordering.
     ref_sku = norm(ref_identity.sku)
@@ -197,20 +228,24 @@ def find_verified_match(session, site, reference, index):
             if candidate.sku and norm(candidate.sku) == ref_sku:
                 print(f"    {site}: EXACT_SKU -> {record['url']}")
                 return record["url"], "EXACT_SKU"
-    # Pass 2: only when at least one side lacks a SKU, require the full spec
-    # fingerprint. Conflicting SKUs are explicitly excluded.
+    # Pass 2: strict spec fingerprint. compare_laptops itself rejects
+    # conflicting manufacturer SKUs, while ignoring retailer numeric
+    # product codes (never stored as a SKU) and model-as-SKU values.
     for record in index.get(site, []):
         candidate = identity_from_dict(record["identity"])
-        if ref_identity.sku and candidate.sku:
-            continue
         decision = compare_laptops(ref_identity, candidate)
         if decision["matched"] and decision["method"] == "SPEC_MATCH":
             print(f"    {site}: SPEC_MATCH -> {record['url']}")
             return record["url"], "SPEC_MATCH"
+    # Pass 3: hand-verified URL, re-verified against the reference.
+    # Skipped when the retailer category is blocked (e.g. Ryans 403):
+    # a block is respected, not routed around.
+    if allow_known_url:
+        return verify_known_url(session, site, reference)
     return "", "NO_MATCH"
 
 
-def build_catalog():
+def build_catalog(write_products=True):
     with requests.Session() as session:
         session.headers.update(HEADERS)
 
@@ -258,15 +293,21 @@ def build_catalog():
         for number, product in enumerate(products, 1):
             print(f"[{number}/{len(products)}] {product['name']} | SKU {product.get('sku') or 'not listed'}")
             for site in ("Ryans", "Star Tech", "Techland"):
-                url, method = find_verified_match(session, site, product, competitor_index)
+                url, method = find_verified_match(session, site, product, competitor_index,
+                                                  allow_known_url=site not in site_errors)
                 product["urls"][site] = url
                 product["match_methods"][site] = method
                 if site in site_errors:
                     product.setdefault("site_errors", {})[site] = site_errors[site]
                 print(f"  {site}: {method}")
-    with open("products.json", "w", encoding="utf-8") as file:
-        json.dump(products, file, ensure_ascii=False, indent=2)
-    print("Saved Acer-only catalogue:", len(products))
+    if write_products:
+        tmp = PRODUCTS_FILE + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as file:
+            json.dump(products, file, ensure_ascii=False, indent=2)
+        os.replace(tmp, PRODUCTS_FILE)
+        print("Saved Acer-only catalogue:", len(products))
+    else:
+        print("Dry run: catalogue not saved:", len(products))
     return products
 
 
